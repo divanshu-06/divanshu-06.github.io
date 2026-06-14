@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Divanshu Jain — Computer Science · IIIT Delhi</title>
+<meta name="description" content="Third-year B.Tech CSE student at IIIT Delhi. Systems programming, low-latency engineering, machine learning." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #FAFAF7;
+    --surface: #FFFFFF;
+    --ink: #18181B;
+    --ink-2: #52525B;
+    --ink-3: #A1A1AA;
+    --line: #E4E4E4;
+    --line-soft: #EFEFED;
+    --acc: #1D4ED8;
+    --acc-soft: #EFF3FE;
+    --ok: #16A34A;
+    --sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  ::selection { background: var(--acc); color: #fff; }
+
+  /* ===== Layout container ===== */
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ===== Top nav ===== */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250, 250, 247, 0.85);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .topbar-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 14px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+  }
+  .topbar .brand {
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .topbar .brand-sub { color: var(--ink-3); font-weight: 400; margin-left: 6px; }
+  .topbar .status {
+    display: flex; align-items: center; gap: 8px;
+    color: var(--ink-2);
+    font-size: 12px;
+    font-family: var(--mono);
+  }
+  .topbar .dot {
+    width: 7px; height: 7px;
+    background: var(--ok);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.12);
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.12); }
+    50% { box-shadow: 0 0 0 6px rgba(22, 163, 74, 0.05); }
+  }
+
+  /* ===== Hero ===== */
+  header.hero {
+    padding: 96px 0 64px;
+  }
+  .hero .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px 5px 10px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    background: var(--surface);
+    font-size: 12px;
+    color: var(--ink-2);
+    font-family: var(--mono);
+    margin-bottom: 36px;
+  }
+  .hero .pill .pdot {
+    width: 6px; height: 6px;
+    background: var(--ok);
+    border-radius: 50%;
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  .hero .role {
+    font-size: 1.15rem;
+    color: var(--ink-2);
+    margin-bottom: 28px;
+    font-weight: 400;
+  }
+  .hero .role b {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .hero .tagline {
+    font-size: 1.0625rem;
+    color: var(--ink-2);
+    line-height: 1.7;
+    max-width: 600px;
+    margin-bottom: 36px;
+  }
+  .hero .tagline b {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .hero .quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hero .quick a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 8px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: all 0.18s ease;
+  }
+  .hero .quick a:hover {
+    border-color: var(--ink);
+    transform: translateY(-1px);
+  }
+  .hero .quick a.primary {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .hero .quick a.primary:hover {
+    background: var(--acc);
+    border-color: var(--acc);
+  }
+  .hero .quick a .arr {
+    font-size: 11px;
+    color: var(--ink-3);
+    transition: transform 0.18s;
+  }
+  .hero .quick a:hover .arr { transform: translate(2px, -2px); }
+  .hero .quick a.primary .arr { color: rgba(255,255,255,0.65); }
+
+  /* ===== Section primitives ===== */
+  section {
+    padding: 64px 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  .sec-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-3);
+    letter-spacing: 0.05em;
+  }
+  .sec-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .prose p {
+    color: var(--ink-2);
+    font-size: 1.0625rem;
+    line-height: 1.72;
+    margin-bottom: 1.1em;
+  }
+  .prose p b { color: var(--ink); font-weight: 500; }
+  .prose p:last-child { margin-bottom: 0; }
+
+  /* ===== About stats ===== */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 36px;
+    padding-top: 28px;
+    border-top: 1px dashed var(--line);
+  }
+  .stat .v {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .stat .l {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    font-family: var(--mono);
+    letter-spacing: 0.02em;
+  }
+
+  /* ===== Projects ===== */
+  .projects {
+    display: flex;
+    flex-direction: column;
+  }
+  .project {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 24px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line-soft);
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.2s;
+    margin: 0 -16px;
+    padding-left: 16px;
+    padding-right: 16px;
+    border-radius: 4px;
+  }
+  .project:hover {
+    background: var(--surface);
+  }
+  .project:hover .p-title { color: var(--acc); }
+  .project:hover .p-arrow {
+    transform: translate(3px, -3px);
+    color: var(--acc);
+  }
+  .project:last-child { border-bottom: none; }
+
+  .p-meta {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-3);
+    line-height: 1.5;
+    padding-top: 4px;
+  }
+  .p-meta .num {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .p-body { min-width: 0; }
+  .p-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+  .p-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+    transition: color 0.2s;
+  }
+  .p-arrow {
+    font-size: 14px;
+    color: var(--ink-3);
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .p-date {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-3);
+    margin-bottom: 14px;
+  }
+  .p-date .sep { margin: 0 6px; color: var(--line); }
+  .p-desc {
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+  .p-desc b { color: var(--ink); font-weight: 500; }
+  .p-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .p-stack span {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-2);
+    padding: 3px 9px;
+    background: var(--acc-soft);
+    color: var(--acc);
+    border-radius: 100px;
+    font-weight: 500;
+  }
+
+  /* ===== Skills ===== */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .skill-col h4 {
+    font-size: 11.5px;
+    font-family: var(--mono);
+    color: var(--ink-3);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .skill-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .skill-col li {
+    font-size: 0.9375rem;
+    color: var(--ink);
+    font-weight: 400;
+  }
+  .skill-col li .muted { color: var(--ink-3); margin-left: 4px; font-size: 12px; }
+
+  /* ===== Timeline ===== */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .tl-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 24px;
+  }
+  .tl-date {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-3);
+    padding-top: 4px;
+    letter-spacing: 0.01em;
+  }
+  .tl-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+  .tl-sub {
+    font-size: 0.875rem;
+    color: var(--ink-2);
+    margin-bottom: 6px;
+  }
+  .tl-sub .dot { color: var(--ink-3); margin: 0 6px; }
+  .tl-note {
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+    line-height: 1.65;
+  }
+
+  /* ===== Achievements (compact inline list) ===== */
+  .ach-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 32px;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px dashed var(--line);
+  }
+  .ach-list .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 0.9375rem;
+  }
+  .ach-list .row .what { color: var(--ink); }
+  .ach-list .row .val {
+    color: var(--ink-3);
+    font-family: var(--mono);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  /* ===== Contact ===== */
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 8px;
+  }
+  .contact-list a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line-soft);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.9375rem;
+    transition: all 0.18s;
+  }
+  .contact-list a:hover {
+    color: var(--acc);
+    padding-left: 8px;
+  }
+  .contact-list a .clabel {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    width: 100px;
+    flex-shrink: 0;
+  }
+  .contact-list a .cval { flex: 1; }
+  .contact-list a .arr {
+    color: var(--ink-3);
+    font-size: 13px;
+    transition: transform 0.18s;
+  }
+  .contact-list a:hover .arr {
+    transform: translate(3px, -3px);
+    color: var(--acc);
+  }
+
+  /* ===== Footer ===== */
+  footer {
+    padding: 40px 0 60px;
+    border-top: 1px solid var(--line-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--ink-3);
+    font-family: var(--mono);
+  }
+
+  /* ===== Reveal anim ===== */
+  .reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 720px) {
+    .container { padding: 0 22px; }
+    .topbar-inner { padding: 12px 22px; }
+    .topbar .brand-sub { display: none; }
+    header.hero { padding: 56px 0 48px; }
+    .hero h1 { font-size: 2.2rem; }
+    .hero .role { font-size: 1rem; }
+    section { padding: 48px 0; }
+    .stats { grid-template-columns: 1fr 1fr; gap: 18px; }
+    .skills-grid { grid-template-columns: 1fr; gap: 24px; }
+    .ach-list { grid-template-columns: 1fr; }
+    .tl-row { grid-template-columns: 1fr; gap: 4px; }
+    .project { grid-template-columns: 1fr; gap: 8px; }
+    .p-meta { padding-top: 0; }
+    .p-head { flex-direction: column; gap: 4px; align-items: flex-start; }
+    .contact-list a .clabel { width: 80px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Top bar ===== -->
+<nav class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Divanshu Jain<span class="brand-sub">· portfolio</span></div>
+    <div class="status">
+      <span class="dot"></span>
+      <span>Available · Summer '26</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== Hero ===== -->
+<header class="hero">
+  <div class="container">
+    <div class="pill reveal"><span class="pdot"></span> Open to summer 2026 internships</div>
+
+    <h1 class="reveal">Divanshu Jain.</h1>
+
+    <p class="role reveal">
+      Third-year <b>B.Tech in Computer Science</b> at <b>IIIT Delhi</b>.
+    </p>
+
+    <p class="tagline reveal">
+      I'm interested in <b>low-level systems</b> — kernels, schedulers, matching engines — and the math underneath them. Recently shipped a low-latency stock exchange and a from-scratch ML ensemble suite that hits <b>99% on MNIST</b> without sklearn.
+    </p>
+
+    <div class="quick reveal">
+      <a href="#work" class="primary">View work <span class="arr">↘</span></a>
+      <a href="mailto:jaindivanshu2006@gmail.com">Email <span class="arr">↗</span></a>
+      <a href="https://github.com/divanshu-06" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
+      <a href="https://www.linkedin.com/in/divanshu-jain-76321431b/" target="_blank" rel="noopener">LinkedIn <span class="arr">↗</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== About ===== -->
+<section id="about">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">About</h2>
+    </div>
+
+    <div class="prose reveal">
+      <p>
+        I'm a CSE undergraduate at <b>IIIT Delhi</b>, drawn to what happens beneath the abstractions — page faults, system calls, the choreography of a scheduler deciding who runs next.
+      </p>
+      <p>
+        Most of my recent work sits at the intersection of <b>operating systems</b>, <b>low-latency infrastructure</b>, and <b>statistical learning</b>. Outside of coursework, I'm a member of the math club Évariste, and I spend time chasing rating on Codeforces.
+      </p>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><div class="v">9.21</div><div class="l">CGPA · 4 sems</div></div>
+      <div class="stat"><div class="v">1291</div><div class="l">CF · Pupil</div></div>
+      <div class="stat"><div class="v">400+</div><div class="l">DSA problems</div></div>
+      <div class="stat"><div class="v">6734</div><div class="l">JEE Main AIR</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Work ===== -->
+<section id="work">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">Selected work</h2>
+    </div>
+
+    <div class="projects">
+
+      <a href="https://github.com/divanshu-06/OS" target="_blank" rel="noopener" class="project reveal">
+        <div class="p-meta">
+          <div class="num">/01</div>
+          <div>Team of 2</div>
+        </div>
+        <div class="p-body">
+          <div class="p-head">
+            <div class="p-title">Operating System Internals & Systems Programming</div>
+            <div class="p-arrow">↗</div>
+          </div>
+          <div class="p-date">Aug 2025 <span class="sep">—</span> Dec 2025</div>
+          <p class="p-desc">
+            Built a smart ELF loader with <b>lazy page-fault handling</b> and custom mmap. Custom Unix shell with pipelining + user-level round-robin scheduler. Extended the EGOS-2000 kernel on RISC-V with a <b>preemptive MLFQ scheduler</b> and syscall-based utilities.
+          </p>
+          <div class="p-stack">
+            <span>C</span><span>C++</span><span>RISC-V</span><span>Linux</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://github.com/ParthXplorer/chronos" target="_blank" rel="noopener" class="project reveal">
+        <div class="p-meta">
+          <div class="num">/02</div>
+          <div>Team of 3</div>
+        </div>
+        <div class="p-body">
+          <div class="p-head">
+            <div class="p-title">Chronos — Low-Latency Stock Exchange</div>
+            <div class="p-arrow">↗</div>
+          </div>
+          <div class="p-date">Feb 2026 <span class="sep">—</span> May 2026</div>
+          <p class="p-desc">
+            C++ matching engine wired into a FastAPI backend streaming a <b>real-time order book</b> over WebSockets. <b>O(log N)</b> price-time priority via std::map + std::deque, with row-level locking in MySQL to survive concurrent conflicting transactions.
+          </p>
+          <div class="p-stack">
+            <span>C++</span><span>Python</span><span>FastAPI</span><span>MySQL</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://github.com/divanshu-06/statistical-machine-learning" target="_blank" rel="noopener" class="project reveal">
+        <div class="p-meta">
+          <div class="num">/03</div>
+          <div>Individual</div>
+        </div>
+        <div class="p-body">
+          <div class="p-head">
+            <div class="p-title">Statistical Learning & Ensemble Methods</div>
+            <div class="p-arrow">↗</div>
+          </div>
+          <div class="p-date">Feb 2026 <span class="sep">—</span> Apr 2026</div>
+          <p class="p-desc">
+            From-scratch MNIST classifier hitting <b>99% accuracy</b> using multivariate-Gaussian MLE, LDA, and QDA. Hand-rolled Bagging, Random Forests (Gini + OOB), AdaBoost, Gradient Boosting, and a Rosenblatt Perceptron — <b>no sklearn</b>.
+          </p>
+          <div class="p-stack">
+            <span>Python</span><span>NumPy</span><span>Matplotlib</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://github.com/ParthXplorer/university-erp_final" target="_blank" rel="noopener" class="project reveal">
+        <div class="p-meta">
+          <div class="num">/04</div>
+          <div>Team of 2</div>
+        </div>
+        <div class="p-body">
+          <div class="p-head">
+            <div class="p-title">University ERP — Desktop GUI</div>
+            <div class="p-arrow">↗</div>
+          </div>
+          <div class="p-date">Aug 2025 <span class="sep">—</span> Nov 2025</div>
+          <p class="p-desc">
+            MVC desktop ERP managing courses, enrollments, and grading. <b>Role-based access</b> for Student/Instructor/Admin, with a dual-database split between auth and academic data, plus secure password hashing.
+          </p>
+          <div class="p-stack">
+            <span>Java</span><span>Swing</span><span>MySQL</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://github.com/divanshu-06/Summer-Analytics_2025/tree/main/Final_Capstone_Project" target="_blank" rel="noopener" class="project reveal">
+        <div class="p-meta">
+          <div class="num">/05</div>
+          <div>Individual</div>
+        </div>
+        <div class="p-body">
+          <div class="p-head">
+            <div class="p-title">Dynamic Pricing Engine — Urban Parking</div>
+            <div class="p-arrow">↗</div>
+          </div>
+          <div class="p-date">Jun 2025 <span class="sep">—</span> Jul 2025</div>
+          <p class="p-desc">
+            Two pricing models for 14 lots over 70+ days of time-series data. Baseline linear (occupancy/capacity) and a <b>5-factor demand model</b> weighted across queue length, traffic, special-day indicator, and vehicle type, with bounded price updates.
+          </p>
+          <div class="p-stack">
+            <span>Python</span><span>Pandas</span><span>NumPy</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== Skills ===== -->
+<section id="skills">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Toolkit</h2>
+    </div>
+
+    <div class="skills-grid reveal">
+      <div class="skill-col">
+        <h4>Languages</h4>
+        <ul>
+          <li>C / C++</li>
+          <li>Python</li>
+          <li>Java</li>
+          <li>SQL</li>
+        </ul>
+      </div>
+
+      <div class="skill-col">
+        <h4>Core CS</h4>
+        <ul>
+          <li>Data Structures & Algorithms</li>
+          <li>Operating Systems</li>
+          <li>Object-Oriented Programming</li>
+          <li>Relational DBMS</li>
+          <li>Theory of Computation</li>
+          <li>Statistical ML</li>
+        </ul>
+      </div>
+
+      <div class="skill-col">
+        <h4>Tools</h4>
+        <ul>
+          <li>Git / GitHub</li>
+          <li>Linux · Bash</li>
+          <li>NumPy / Pandas</li>
+          <li>FastAPI</li>
+          <li>LaTeX</li>
+          <li>IntelliJ · VSCode</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ach-list reveal">
+      <div class="row"><span class="what">Codeforces · Pupil</span><span class="val">max 1291</span></div>
+      <div class="row"><span class="what">LeetCode / Codeforces problems</span><span class="val">400+</span></div>
+      <div class="row"><span class="what">JEE Main 2024</span><span class="val">AIR 6734 · 99.58%</span></div>
+      <div class="row"><span class="what">Summer Analytics 2025</span><span class="val">Top 10%</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Experience / Timeline ===== -->
+<section id="experience">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">Journey</h2>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-row reveal">
+        <div class="tl-date">2024 — present</div>
+        <div>
+          <div class="tl-title">B.Tech CSE · IIIT Delhi</div>
+          <div class="tl-sub">CGPA 9.21<span class="dot">·</span>Member, Évariste Math Club</div>
+          <div class="tl-note">Coursework across operating systems, statistical ML, computer organization, theory of computation, graph theory, and number theory.</div>
+        </div>
+      </div>
+
+      <div class="tl-row reveal">
+        <div class="tl-date">Summer 2025</div>
+        <div>
+          <div class="tl-title">Summer Analytics — IIT Guwahati × Pathway</div>
+          <div class="tl-sub">Top 10% performer<span class="dot">·</span>Capstone completion</div>
+          <div class="tl-note">Built a dynamic pricing engine for urban parking lots — real-time price updates over 70+ days of time-series data using occupancy, queue length, and traffic signals.</div>
+        </div>
+      </div>
+
+      <div class="tl-row reveal">
+        <div class="tl-date">2023 — 2024</div>
+        <div>
+          <div class="tl-title">Class XII PCM · Patel Public School</div>
+          <div class="tl-sub">93.8%<span class="dot">·</span>JEE Main AIR 6734 (99.58 percentile)</div>
+          <div class="tl-note">CBSE Class XII with Physics, Chemistry, Mathematics.</div>
+        </div>
+      </div>
+
+      <div class="tl-row reveal">
+        <div class="tl-date">2021 — 2022</div>
+        <div>
+          <div class="tl-title">Class X · Holy Angels School</div>
+          <div class="tl-sub">97.2%<span class="dot">·</span>House Captain</div>
+          <div class="tl-note">ICSE board, led the house through the academic year.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section id="contact">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-num">05</span>
+      <h2 class="sec-title">Get in touch</h2>
+    </div>
+
+    <div class="prose reveal">
+      <p>Open to internships, collaborations, and conversations about systems, low-level programming, or anywhere latency matters. The fastest way to reach me is email — I read everything.</p>
+    </div>
+
+    <div class="contact-list reveal">
+      <a href="mailto:jaindivanshu2006@gmail.com">
+        <span class="clabel">Email</span>
+        <span class="cval">jaindivanshu2006@gmail.com</span>
+        <span class="arr">↗</span>
+      </a>
+      <a href="https://github.com/divanshu-06" target="_blank" rel="noopener">
+        <span class="clabel">GitHub</span>
+        <span class="cval">@divanshu-06</span>
+        <span class="arr">↗</span>
+      </a>
+      <a href="https://www.linkedin.com/in/divanshu-jain-76321431b/" target="_blank" rel="noopener">
+        <span class="clabel">LinkedIn</span>
+        <span class="cval">/in/divanshu-jain</span>
+        <span class="arr">↗</span>
+      </a>
+      <a href="https://codeforces.com/profile/d1v4n5hu" target="_blank" rel="noopener">
+        <span class="clabel">Codeforces</span>
+        <span class="cval">@d1v4n5hu · Pupil · 1291</span>
+        <span class="arr">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<div class="container">
+  <footer>
+    <div>© 2026 Divanshu Jain</div>
+    <div>IIIT Delhi · New Delhi</div>
+  </footer>
+</div>
+
+<script>
+  // Gentle reveal on scroll
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Hero reveals immediately
+  document.querySelectorAll('header.hero .reveal').forEach((el, i) => {
+    setTimeout(() => el.classList.add('in'), 80 * i);
+  });
+</script>
+
+</body>
+</html>
